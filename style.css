@@ -1,0 +1,119 @@
+:root {
+  --bg: #1e2127;
+  --panel: #262a31;
+  --text-dim: #6b7280;
+  --text: #d1d5db;
+  --accent: #e2b714;
+  --correct: #d1d5db;
+  --wrong: #ca4754;
+  --font: "JetBrains Mono", "Fira Code", Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 900px;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+h1 { font-size: 1.5rem; color: var(--accent); font-weight: 600; }
+
+.modes {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--panel);
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+
+.mode {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mode:hover { color: var(--text); }
+.mode.active { color: var(--accent); background: var(--bg); }
+
+.timer { font-size: 2rem; color: var(--accent); }
+
+.test { position: relative; cursor: text; }
+
+.passage {
+  font-size: 1.6rem;
+  line-height: 2.4rem;
+  color: var(--text-dim);
+  max-height: 7.2rem; /* 3 lines */
+  overflow: hidden;
+  user-select: none;
+}
+
+/* classes used in Week 2 */
+.passage .correct { color: var(--correct); }
+.passage .wrong { color: var(--wrong); }
+.passage .current { border-left: 2px solid var(--accent); }
+
+.hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+
+.hint { margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-dim); }
+
+.results {
+  display: flex;
+  align-items: flex-end;
+  gap: 3rem;
+  flex-wrap: wrap;
+  background: var(--panel);
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+}
+
+.stat { display: flex; flex-direction: column; gap: 0.25rem; }
+.label { font-size: 0.9rem; color: var(--text-dim); }
+.value { font-size: 3rem; color: var(--accent); line-height: 1; }
+.value.small { font-size: 1.5rem; }
+
+.restart {
+  margin-left: auto;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--text-dim);
+  font-family: inherit;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.restart:hover { border-color: var(--accent); color: var(--accent); }
+.restart:focus-visible, .mode:focus-visible { outline: 2px solid var(--accent); }
+
+.hidden { display: none; }

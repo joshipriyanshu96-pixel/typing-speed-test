@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>typetest</h1>
+      <div class="modes" role="group" aria-label="Test duration">
+        <button class="mode" data-time="15">15</button>
+        <button class="mode active" data-time="30">30</button>
+        <button class="mode" data-time="60">60</button>
+      </div>
+    </header>
+
+    <div class="timer" id="timer">30</div>
+
+    <section class="test" id="test">
+      <!-- Passage: each character will become a <span> in Week 2 -->
+      <div class="passage" id="passage">
+        <span>the quick brown fox jumps over the lazy dog and keeps running through the quiet field</span>
+      </div>
+      <!-- Hidden input captures keystrokes -->
+      <input type="text" id="input" class="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input">
+      <p class="hint">click the text and start typing</p>
+    </section>
+
+    <section class="results hidden" id="results">
+      <div class="stat"><span class="label">wpm</span><span class="value" id="wpm">0</span></div>
+      <div class="stat"><span class="label">accuracy</span><span class="value" id="acc">0%</span></div>
+      <div class="stat"><span class="label">missed keys</span><span class="value small" id="missed">-</span></div>
+      <button class="restart" id="restart">restart</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
